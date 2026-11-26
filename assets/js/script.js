@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const button of buttons) {
         button.addEventListener("click", () => {
             if (button.dataset.type === "submit") {
-                alert("You clicked Submit!");
+                checkAnswer();
             } else {
                 const gameType = button.dataset.type;
                 runGame(gameType);
@@ -35,8 +35,22 @@ function runGame(gameType) {
     }
 }
 
+/**
+ * Checks the answer against the first element in
+ * the returned calculateCorrectAnswer array
+ */
 function checkAnswer() {
+    const userAnswer = parseInt(document.getElementById("answer-box").value, 10);
+    const [correctAnswer, gameType] = calculateCorrectAnswer();
+    const isCorrect = userAnswer === correctAnswer;
 
+    if (isCorrect) {
+        alert("Hey! You got it right! :D");
+    } else {
+        alert(`Awwww.... you answered ${userAnswer}. The correct answer was ${correctAnswer}!`);
+    }
+
+    runGame(gameType);
 }
 
 /**
