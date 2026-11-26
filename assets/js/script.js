@@ -39,8 +39,21 @@ function checkAnswer() {
 
 }
 
+/**
+ * Gets the operands (the numbers) and the operator (plus, minus etc)
+ * directly from the DOM, and returns the correct answer.
+ */
 function calculateCorrectAnswer() {
+    const operand1 = parseInt(document.getElementById("operand1").textContent, 10);
+    const operand2 = parseInt(document.getElementById("operand2").textContent, 10);
+    const operator = document.getElementById("operator").textContent;
 
+    if (operator === "+") {
+        return [operand1 + operand2, "addition"];
+    } else {
+        alert(`Unimplemented operator ${operator}`);
+        throw new Error(`Unimplemented operator ${operator}. Aborting!`);
+    }
 }
 
 function incrementScore() {
