@@ -15,6 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    document.getElementById("answer-box").addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            checkAnswer();
+        }
+    });
+
     runGame("addition");
 });
 
@@ -23,6 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
  * and after the user's answer has been processed
  */
 function runGame(gameType) {
+    const answerBox = document.getElementById("answer-box");
+    answerBox.value = "";
+    answerBox.focus();
+
     // Creates two random numbers between 1 and 25
     const num1 = Math.floor(Math.random() * 25) + 1;
     const num2 = Math.floor(Math.random() * 25) + 1;
