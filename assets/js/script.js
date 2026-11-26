@@ -46,8 +46,10 @@ function checkAnswer() {
 
     if (isCorrect) {
         alert("Hey! You got it right! :D");
+        incrementScore();
     } else {
         alert(`Awwww.... you answered ${userAnswer}. The correct answer was ${correctAnswer}!`);
+        incrementWrongAnswer();
     }
 
     runGame(gameType);
@@ -70,12 +72,20 @@ function calculateCorrectAnswer() {
     }
 }
 
+/**
+ * Gets the current score from the DOM and increments it by 1
+ */
 function incrementScore() {
-
+    const oldScore = parseInt(document.getElementById("score").textContent, 10);
+    document.getElementById("score").textContent = oldScore + 1;
 }
 
+/**
+ * Gets the current tally of incorrect answers from the DOM and increments it by 1
+ */
 function incrementWrongAnswer() {
-
+    const oldScore = parseInt(document.getElementById("incorrect").textContent, 10);
+    document.getElementById("incorrect").textContent = oldScore + 1;
 }
 
 function displayAdditionQuestion(operand1, operand2) {
